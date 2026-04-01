@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Director, Technology & Innovation - Belize City | Walmart Global Tech Careers</title>
+<style>
+  :root {
+    --wm-blue: #0071CE;
+    --wm-dark-blue: #004C91;
+    --wm-yellow: #FFC220;
+    --wm-light-bg: #F2F8FD;
+    --wm-gray-100: #F5F5F5;
+    --wm-gray-200: #E8E8E8;
+    --wm-gray-500: #74767B;
+    --wm-gray-700: #46474A;
+    --wm-gray-900: #2E2F32;
+    --wm-green: #2D7D3B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Bogle", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--wm-gray-900);
+    background: #fff;
+    line-height: 1.6;
+  }
+
+  /* Top utility bar */
+  .utility-bar {
+    background: var(--wm-gray-900);
+    color: #fff;
+    font-size: 12px;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+  .utility-bar a { color: #ccc; text-decoration: none; }
+  .utility-bar a:hover { color: #fff; }
+
+  /* Main nav */
+  .main-nav {
+    background: #fff;
+    border-bottom: 1px solid var(--wm-gray-200);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    margin-right: 40px;
+  }
+  .logo-spark {
+    width: 32px;
+    height: 32px;
+  }
+  .logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--wm-blue);
+    letter-spacing: -0.5px;
+  }
+  .logo-sub {
+    font-size: 11px;
+    color: var(--wm-gray-500);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-left: 8px;
+    border-left: 1px solid var(--wm-gray-200);
+    padding-left: 10px;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--wm-gray-700);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 20px 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--wm-blue);
+    border-bottom-color: var(--wm-blue);
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    background: var(--wm-gray-100);
+    padding: 12px 24px;
+    font-size: 13px;
+    color: var(--wm-gray-500);
+  }
+  .breadcrumb a { color: var(--wm-blue); text-decoration: none; }
+  .breadcrumb span { margin: 0 6px; }
+
+  /* Hero banner */
+  .hero {
+    background: linear-gradient(135deg, var(--wm-dark-blue) 0%, var(--wm-blue) 60%, #0091ff 100%);
+    color: #fff;
+    padding: 48px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -40px;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,194,32,0.08);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 800px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--wm-yellow);
+    color: var(--wm-gray-900);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .hero-meta {
+    font-size: 14px;
+    opacity: 0.85;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Content */
+  .content-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 40px;
+  }
+
+  .job-content h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--wm-gray-900);
+    margin: 28px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--wm-yellow);
+  }
+  .job-content h2:first-child { margin-top: 0; }
+  .job-content p {
+    font-size: 14px;
+    color: var(--wm-gray-700);
+    margin-bottom: 12px;
+  }
+  .job-content ul {
+    font-size: 14px;
+    color: var(--wm-gray-700);
+    margin: 0 0 16px 20px;
+  }
+  .job-content li { margin-bottom: 6px; }
+
+  /* Sidebar */
+  .sidebar { font-size: 14px; }
+  .sidebar-card {
+    background: var(--wm-light-bg);
+    border: 1px solid #D6E8F6;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .sidebar-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--wm-dark-blue);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .sidebar-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #e0ecf5;
+    font-size: 13px;
+  }
+  .sidebar-row:last-child { border-bottom: none; }
+  .sidebar-label { color: var(--wm-gray-500); }
+  .sidebar-value { color: var(--wm-gray-900); font-weight: 600; }
+
+  .apply-btn {
+    display: block;
+    width: 100%;
+    background: var(--wm-blue);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .apply-btn:hover { background: var(--wm-dark-blue); }
+
+  .internal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #E8F5E9;
+    color: var(--wm-green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-top: 12px;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--wm-gray-900);
+    color: var(--wm-gray-500);
+    padding: 32px 24px;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-links a { color: #aaa; text-decoration: none; }
+  .footer-links a:hover { color: #fff; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .content-wrap {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hero h1 { font-size: 22px; }
+    .nav-links { display: none; }
+    .logo-sub { display: none; }
+    .utility-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="utility-bar">
+  <a href="#">Walmart.com</a>
+  <a href="#">Sam's Club</a>
+  <a href="#">Walmart Global Tech</a>
+  <a href="#">Corporate</a>
+</div>
+
+<!-- Main navigation -->
+<nav class="main-nav">
+  <a href="#" class="logo">
+    <!-- Walmart spark SVG -->
+    <svg class="logo-spark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 2L18.5 12.5L16 10L13.5 12.5L16 2Z" fill="#FFC220"/>
+      <path d="M16 30L13.5 19.5L16 22L18.5 19.5L16 30Z" fill="#FFC220"/>
+      <path d="M2 16L12.5 13.5L10 16L12.5 18.5L2 16Z" fill="#FFC220"/>
+      <path d="M30 16L19.5 18.5L22 16L19.5 13.5L30 16Z" fill="#FFC220"/>
+      <path d="M4.9 4.9L13 11L10 11L11 13L4.9 4.9Z" fill="#FFC220"/>
+      <path d="M27.1 27.1L19 21L22 21L21 19L27.1 27.1Z" fill="#FFC220"/>
+      <path d="M27.1 4.9L19 13L21 11L19 11L27.1 4.9Z" fill="#FFC220"/>
+      <path d="M4.9 27.1L13 19L11 21L13 21L4.9 27.1Z" fill="#FFC220"/>
+    </svg>
+    <span class="logo-text">Walmart</span>
+    <span class="logo-sub">Global Tech Careers</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#" class="active">Job Search</a></li>
+    <li><a href="#">Teams</a></li>
+    <li><a href="#">Culture</a></li>
+    <li><a href="#">Benefits</a></li>
+    <li><a href="#">Locations</a></li>
+  </ul>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="#">Careers Home</a>
+  <span>›</span>
+  <a href="#">Global Tech</a>
+  <span>›</span>
+  <a href="#">International</a>
+  <span>›</span>
+  Belize City, Belize
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Internal Opportunity</div>
+    <h1>Director, Technology & Innovation — Walmart Connect Caribbean</h1>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Belize City, Belize
+      </div>
+      <div class="hero-meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Full-Time, Executive
+      </div>
+      <div class="hero-meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Posted March 24, 2026
+      </div>
+      <div class="hero-meta-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Req ID: WGT-2026-04891
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="content-wrap">
+  <div class="job-content">
+
+    <h2>About the Opportunity</h2>
+    <p>Walmart Global Tech is expanding its international footprint with the launch of <strong>Walmart Connect Caribbean</strong> — a first-of-its-kind technology-forward retail innovation hub based in Belize City, Belize. This initiative will serve as a proving ground for next-generation retail technology, blending Walmart's supply chain infrastructure with emerging market agility.</p>
+    <p>We are seeking an experienced internal technology leader to serve as the founding <strong>Director, Technology & Innovation</strong> for this new venture. This is a rare opportunity to build something from the ground up in a high-visibility, high-impact role reporting directly to the VP of Platform & Retail Innovation.</p>
+
+    <h2>What You'll Do</h2>
+    <ul>
+      <li>Lead the technology strategy, architecture, and buildout for Walmart Connect Caribbean's retail innovation hub in Belize City</li>
+      <li>Hire and develop a local technology team of 15-25 engineers and product managers within the first 12 months</li>
+      <li>Partner with Walmart International's leadership team to define the Caribbean expansion playbook for future markets (Jamaica, Trinidad & Tobago, Costa Rica)</li>
+      <li>Oversee integration of Walmart's core retail platform with region-specific adaptations including last-mile delivery, mobile commerce, and multilingual support</li>
+      <li>Serve as the primary technology liaison between Bentonville, the Belize operation, and regional government technology offices</li>
+      <li>Establish local vendor relationships and technology partnerships across Central America and the Caribbean basin</li>
+      <li>Drive a "tech-retail lab" environment testing concepts before broader international rollout</li>
+    </ul>
+
+    <h2>What You'll Bring</h2>
+    <ul>
+      <li>8+ years of progressive technology leadership experience, with at least 3 years at Director level or above</li>
+      <li>Proven track record standing up new technology operations (greenfield or international expansion preferred)</li>
+      <li>Deep understanding of retail technology ecosystems including POS, supply chain, e-commerce, and last-mile delivery platforms</li>
+      <li>Experience managing cross-functional teams across multiple time zones and cultures</li>
+      <li>Strong executive communication skills with the ability to influence VP and SVP-level stakeholders</li>
+      <li>Willingness to relocate to Belize City, Belize for a minimum 24-month international assignment</li>
+      <li>Current Walmart associate in good standing (internal candidates only)</li>
+    </ul>
+
+    <h2>Compensation & Relocation</h2>
+    <ul>
+      <li>Base salary: Competitive with US Director-level compensation, paid in USD</li>
+      <li>International assignment premium: 20% of base salary</li>
+      <li>Housing allowance: Fully furnished executive housing provided for the duration of the assignment</li>
+      <li>Relocation package: Full household goods shipment, temporary living expenses, and two exploratory trips for the employee and immediate family members</li>
+      <li>Education allowance: Tuition support for dependent children at international or private schools</li>
+      <li>Annual home leave: Two round-trip flights to the US for the employee and qualifying dependents</li>
+      <li>All standard Walmart benefits continue to apply including 401(k), health insurance, and associate discount</li>
+    </ul>
+
+    <h2>About Walmart Connect Caribbean</h2>
+    <p>Walmart Connect Caribbean represents Walmart's first direct technology investment in the Central American corridor. Belize was selected for its English-speaking workforce, proximity to the US (2.5 hours from Houston and Miami), favorable business climate, and growing digital infrastructure. The initiative is backed by Walmart International and Walmart Global Tech, with an initial investment commitment through FY29.</p>
+    <p>The hub will focus on three pillars: (1) last-mile delivery innovation adapted for island and coastal logistics, (2) mobile-first retail experiences for emerging markets, and (3) AI-powered supply chain optimization for tropical climate and seasonal demand patterns.</p>
+
+    <h2>Timeline</h2>
+    <p>This is an accelerated search. The selected candidate is expected to begin their transition by <strong>May 2026</strong>, with full relocation completed by <strong>July 2026</strong>. A 90-day overlap period with the advance operations team is planned.</p>
+
+    <p style="margin-top: 24px; padding: 16px; background: #FFF8E1; border-left: 4px solid var(--wm-yellow); border-radius: 0 6px 6px 0; font-size: 13px;">
+      <strong>Internal Posting Notice:</strong> This position is open exclusively to current Walmart associates. External applications will not be considered at this time. Interested candidates should submit an expression of interest through the internal mobility portal by <strong>April 7, 2026</strong>. Manager notification is required per standard internal transfer policy.
+    </p>
+
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <a href="#" class="apply-btn">Express Interest</a>
+
+    <div class="internal-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Internal Candidates Only
+    </div>
+
+    <div class="sidebar-card" style="margin-top: 16px;">
+      <h3>Position Details</h3>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Requisition ID</span>
+        <span class="sidebar-value">WGT-2026-04891</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Job Function</span>
+        <span class="sidebar-value">Technology</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Level</span>
+        <span class="sidebar-value">Director</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Location</span>
+        <span class="sidebar-value">Belize City, BZ</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Assignment Type</span>
+        <span class="sidebar-value">International</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Duration</span>
+        <span class="sidebar-value">24+ months</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Travel Required</span>
+        <span class="sidebar-value">15-25%</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Relocation</span>
+        <span class="sidebar-value">Required</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Target Start</span>
+        <span class="sidebar-value">May 2026</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Reports To</h3>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Title</span>
+        <span class="sidebar-value" style="font-size: 12px;">VP, Platform & Retail Innovation</span>
+      </div>
+      <div class="sidebar-row">
+        <span class="sidebar-label">Division</span>
+        <span class="sidebar-value">Walmart International</span>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h3>Share This Posting</h3>
+      <p style="font-size: 12px; color: var(--wm-gray-500); margin: 0;">Know a Walmart associate who would be a great fit? Share this opportunity through the internal referral program.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">California Privacy Rights</a>
+    <a href="#">Accessibility</a>
+    <a href="#">Accommodations</a>
+    <a href="#">Contact Us</a>
+  </div>
+  <p>&copy; 2026 Walmart Inc. All Rights Reserved.</p>
+  <p style="margin-top: 8px; font-size: 11px;">Walmart is an Equal Opportunity Employer — By Choice. We believe we are best equipped to help our associates, customers, and the communities we serve live better when we really know them. That means understanding, respecting, and valuing diversity — unique styles, experiences, identities, abilities, ideas, and opinions.</p>
+</footer>
+
+</body>
+</html>

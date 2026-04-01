@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offer Letter — Walmart Global Tech</title>
+<style>
+  @page {
+    margin: 0.75in 1in;
+    size: letter;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #2E2F32;
+    background: #f5f5f5;
+    line-height: 1.65;
+    font-size: 13.5px;
+  }
+
+  .page {
+    max-width: 8.5in;
+    margin: 20px auto;
+    background: #fff;
+    padding: 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; max-width: none; }
+    .no-print { display: none; }
+  }
+
+  /* Letterhead */
+  .letterhead {
+    background: #0071CE;
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .letterhead-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .letterhead-spark svg { width: 36px; height: 36px; }
+  .letterhead-text {
+    color: #fff;
+  }
+  .letterhead-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .letterhead-subtitle {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+  .letterhead-right {
+    text-align: right;
+    color: rgba(255,255,255,0.75);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .yellow-bar {
+    height: 4px;
+    background: #FFC220;
+  }
+
+  /* Content */
+  .letter-body {
+    padding: 40px 60px 48px;
+  }
+
+  .date {
+    font-size: 13px;
+    color: #74767B;
+    margin-bottom: 28px;
+  }
+
+  .reference-line {
+    font-size: 12px;
+    color: #74767B;
+    margin-bottom: 24px;
+    padding: 8px 12px;
+    background: #F5F8FB;
+    border-left: 3px solid #0071CE;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .recipient {
+    margin-bottom: 24px;
+  }
+  .recipient p {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .salutation {
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  .body-text {
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    text-align: justify;
+  }
+
+  .section-header {
+    font-size: 14px;
+    font-weight: 700;
+    color: #004C91;
+    margin: 24px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #E0ECF5;
+  }
+
+  .terms-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 13px;
+  }
+  .terms-table td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid #F0F0F0;
+  }
+  .terms-table td:first-child {
+    width: 200px;
+    font-weight: 600;
+    color: #46474A;
+  }
+  .terms-table tr:nth-child(even) td {
+    background: #FAFCFE;
+  }
+
+  .conditions-list {
+    margin: 8px 0 16px 20px;
+    font-size: 13px;
+  }
+  .conditions-list li {
+    margin-bottom: 6px;
+  }
+
+  .signature-block {
+    margin-top: 36px;
+  }
+  .signature-name {
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 40px;
+  }
+  .signature-title {
+    font-size: 12.5px;
+    color: #74767B;
+    line-height: 1.5;
+  }
+  .signature-line {
+    width: 240px;
+    border-bottom: 1px solid #ccc;
+    margin-top: 40px;
+    padding-bottom: 4px;
+    font-style: italic;
+    font-size: 17px;
+    color: #2a4a6b;
+    font-family: "Brush Script MT", "Segoe Script", "Bradley Hand", cursive;
+  }
+
+  .acceptance-block {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid #E0ECF5;
+  }
+  .acceptance-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #004C91;
+    margin-bottom: 12px;
+  }
+  .acceptance-line {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .acceptance-label {
+    font-size: 12px;
+    color: #74767B;
+    white-space: nowrap;
+  }
+  .acceptance-field {
+    flex: 1;
+    border-bottom: 1px solid #ccc;
+    min-width: 200px;
+    height: 24px;
+  }
+
+  /* Confidential watermark */
+  .confidential-banner {
+    text-align: center;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #C62828;
+    padding: 8px;
+    background: #FFF3F3;
+    border-top: 1px solid #FFCDD2;
+  }
+
+  /* Footer */
+  .letter-footer {
+    padding: 16px 60px;
+    background: #F8F9FA;
+    border-top: 1px solid #E8E8E8;
+    font-size: 10px;
+    color: #999;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .letter-body { padding: 24px 20px 32px; }
+    .letterhead { padding: 20px 20px; flex-direction: column; text-align: center; gap: 8px; }
+    .letterhead-right { text-align: center; }
+    .terms-table td:first-child { width: 140px; }
+    .acceptance-line { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Letterhead -->
+  <div class="letterhead">
+    <div class="letterhead-left">
+      <div class="letterhead-spark">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L20.8 13.5L18 11L15.2 13.5L18 2Z" fill="#FFC220"/>
+          <path d="M18 34L15.2 22.5L18 25L20.8 22.5L18 34Z" fill="#FFC220"/>
+          <path d="M2 18L13.5 15.2L11 18L13.5 20.8L2 18Z" fill="#FFC220"/>
+          <path d="M34 18L22.5 20.8L25 18L22.5 15.2L34 18Z" fill="#FFC220"/>
+          <path d="M5.5 5.5L14.5 12L11.5 12L12.5 14.5L5.5 5.5Z" fill="#FFC220"/>
+          <path d="M30.5 30.5L21.5 24L24.5 24L23.5 21.5L30.5 30.5Z" fill="#FFC220"/>
+          <path d="M30.5 5.5L21.5 14.5L23.5 12L21.5 12L30.5 5.5Z" fill="#FFC220"/>
+          <path d="M5.5 30.5L14.5 21.5L12.5 24L14.5 24L5.5 30.5Z" fill="#FFC220"/>
+        </svg>
+      </div>
+      <div class="letterhead-text">
+        <div class="letterhead-title">Walmart Global Tech</div>
+        <div class="letterhead-subtitle">Office of the CHRO</div>
+      </div>
+    </div>
+    <div class="letterhead-right">
+      Walmart Inc.<br>
+      702 SW 8th Street<br>
+      Bentonville, AR 72716
+    </div>
+  </div>
+  <div class="yellow-bar"></div>
+
+  <!-- Confidential -->
+  <div class="confidential-banner">Confidential — For Intended Recipient Only</div>
+
+  <!-- Letter Body -->
+  <div class="letter-body">
+
+    <div class="date">March 28, 2026</div>
+
+    <div class="reference-line">
+      <strong>RE:</strong> Offer of Employment — International Assignment<br>
+      <strong>Requisition:</strong> WGT-2026-04891 &nbsp;|&nbsp; <strong>Business Unit:</strong> Walmart Connect Caribbean
+    </div>
+
+    <div class="recipient">
+      <p><strong>Hakeem Rashid</strong></p>
+      <p>Current Position: Director, 3P Integrations & Tech Enablement</p>
+      <p>Walmart Global Tech — Last Mile Delivery</p>
+    </div>
+
+    <div class="salutation">Dear Hakeem,</div>
+
+    <p class="body-text">
+      On behalf of Walmart Global Tech and Walmart International, I am pleased to extend this formal offer for the position of <strong>Director, Technology & Innovation — Walmart Connect Caribbean</strong>, based in <strong>Belize City, Belize</strong>. This role represents a significant strategic investment by Walmart, and your leadership in last-mile delivery technology and 3P platform integration made you the clear choice for this assignment.
+    </p>
+
+    <p class="body-text">
+      As discussed during the executive review on March 21, 2026, Walmart Connect Caribbean will serve as our first technology-forward retail innovation hub in Central America. You will be responsible for standing up the full technology operation, hiring a local team, and establishing the Caribbean expansion playbook. This is a high-visibility role with direct executive sponsorship.
+    </p>
+
+    <div class="section-header">Position & Assignment Terms</div>
+
+    <table class="terms-table">
+      <tr>
+        <td>Position Title</td>
+        <td>Director, Technology & Innovation</td>
+      </tr>
+      <tr>
+        <td>Business Unit</td>
+        <td>Walmart Connect Caribbean (Walmart International)</td>
+      </tr>
+      <tr>
+        <td>Assignment Location</td>
+        <td>Belize City, Belize</td>
+      </tr>
+      <tr>
+        <td>Assignment Duration</td>
+        <td>24 months (renewable)</td>
+      </tr>
+      <tr>
+        <td>Effective Date</td>
+        <td>May 12, 2026</td>
+      </tr>
+      <tr>
+        <td>Reports To</td>
+        <td>VP, Platform & Retail Innovation — Walmart International</td>
+      </tr>
+      <tr>
+        <td>Compensation</td>
+        <td>Current base salary continues; 20% International Assignment Premium applied</td>
+      </tr>
+      <tr>
+        <td>Bonus Eligibility</td>
+        <td>Annual incentive plan at current tier, prorated for assignment start</td>
+      </tr>
+    </table>
+
+    <div class="section-header">Relocation & International Benefits</div>
+
+    <table class="terms-table">
+      <tr>
+        <td>Housing</td>
+        <td>Fully furnished executive housing provided in Belize City for the duration of the assignment, inclusive of utilities and security</td>
+      </tr>
+      <tr>
+        <td>Relocation Allowance</td>
+        <td>Full household goods shipment (up to 8,000 lbs) via international moving provider, coordinated by Walmart Global Mobility</td>
+      </tr>
+      <tr>
+        <td>Temporary Living</td>
+        <td>Up to 60 days temporary furnished housing during transition, beginning from arrival date</td>
+      </tr>
+      <tr>
+        <td>Family Travel</td>
+        <td>Two (2) exploratory trips for employee and immediate family members prior to relocation; economy-plus airfare for up to 4 travelers</td>
+      </tr>
+      <tr>
+        <td>Home Leave</td>
+        <td>Two (2) round-trip flights per year to the United States for employee and qualifying dependents</td>
+      </tr>
+      <tr>
+        <td>Education Support</td>
+        <td>Dependent tuition assistance up to $12,000/year per child at approved international or private institutions</td>
+      </tr>
+      <tr>
+        <td>Tax Equalization</td>
+        <td>Walmart will provide tax equalization services to ensure you are not disadvantaged by the international assignment from a tax perspective</td>
+      </tr>
+      <tr>
+        <td>Vehicle</td>
+        <td>Company vehicle provided for business use; personal vehicle shipping not included</td>
+      </tr>
+    </table>
+
+    <div class="section-header">Conditions of Offer</div>
+
+    <p class="body-text">This offer is contingent upon the following:</p>
+
+    <ol class="conditions-list">
+      <li>Successful completion of an international background verification and medical clearance</li>
+      <li>Execution of the Walmart International Assignment Agreement (provided separately by Global Mobility)</li>
+      <li>Valid US passport with at least 18 months remaining validity</li>
+      <li>Manager acknowledgment from your current reporting chain (required per Walmart's internal mobility policy)</li>
+      <li>Completion of Belize work authorization process (coordinated by Walmart Legal — Immigration)</li>
+    </ol>
+
+    <div class="section-header">Transition Timeline</div>
+
+    <p class="body-text">
+      Given the strategic urgency of this initiative, we are targeting the following accelerated timeline:
+    </p>
+
+    <table class="terms-table">
+      <tr>
+        <td>Offer Acceptance</td>
+        <td>By April 7, 2026</td>
+      </tr>
+      <tr>
+        <td>Transition Planning</td>
+        <td>April 7 - May 9, 2026 (current role handoff, lease and housing coordination)</td>
+      </tr>
+      <tr>
+        <td>Assignment Start Date</td>
+        <td>May 12, 2026</td>
+      </tr>
+      <tr>
+        <td>Full Relocation Complete</td>
+        <td>By July 15, 2026</td>
+      </tr>
+    </table>
+
+    <p class="body-text">
+      We understand the magnitude of an international relocation and are committed to making this transition as smooth as possible for you and your family. Your Walmart Global Mobility specialist, Andrea Campos, will reach out within 48 hours of your acceptance to begin coordination. She can be reached at <span style="color: #0071CE;">andrea.campos@walmartglobaltech.com</span>.
+    </p>
+
+    <p class="body-text">
+      Hakeem, your track record building the 3P integration platform, your leadership in multi-carrier orchestration, and your ability to operate at the intersection of technology and operations make you uniquely qualified for this role. We're excited about what you'll build in Belize.
+    </p>
+
+    <p class="body-text">
+      Please confirm your acceptance by signing below and returning this letter to Global Mobility no later than <strong>April 7, 2026</strong>. If you have any questions, I am happy to connect directly.
+    </p>
+
+    <p class="body-text" style="margin-top: 4px;">
+      Warm regards,
+    </p>
+
+    <!-- Signature -->
+    <div class="signature-block">
+      <div class="signature-line">Katherine A. Reinhardt</div>
+      <div class="signature-name">Katherine A. Reinhardt</div>
+      <div class="signature-title">
+        Senior Vice President, Talent & Global Mobility<br>
+        Walmart Global Tech<br>
+        Walmart Inc.
+      </div>
+    </div>
+
+    <!-- Acceptance -->
+    <div class="acceptance-block">
+      <div class="acceptance-title">Candidate Acceptance</div>
+      <p style="font-size: 12.5px; color: #46474A; margin-bottom: 16px;">
+        I have read and understand the terms and conditions outlined in this offer letter. I accept the position of Director, Technology & Innovation — Walmart Connect Caribbean, effective May 12, 2026.
+      </p>
+      <div class="acceptance-line">
+        <span class="acceptance-label">Signature:</span>
+        <div class="acceptance-field"></div>
+        <span class="acceptance-label">Date:</span>
+        <div class="acceptance-field" style="max-width: 140px;"></div>
+      </div>
+      <div class="acceptance-line">
+        <span class="acceptance-label">Printed Name:</span>
+        <div class="acceptance-field"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="letter-footer">
+    This offer letter is confidential and intended solely for the named recipient. It does not constitute an employment contract. Employment with Walmart remains at-will and subject to the terms of the International Assignment Agreement. Walmart Inc. is an Equal Opportunity Employer.<br>
+    &copy; 2026 Walmart Inc. &nbsp;|&nbsp; 702 SW 8th Street, Bentonville, AR 72716 &nbsp;|&nbsp; walmartglobaltech.com
+  </div>
+
+</div>
+
+</body>
+</html>
